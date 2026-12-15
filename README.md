@@ -47,7 +47,7 @@ npm run dist     # ساخت نصب‌کننده‌ی ویندوز در dist/ (ر
 ```
 
 ### راه‌اندازی انتشار روی GitHub (یک‌بار)
-1. در **سه جا** از `package.json` متن `YOUR_GITHUB_USERNAME` را با نام کاربری GitHub خود عوض کنید (`repository.url`، `homepage`/`bugs`، و `build.publish[0].owner`). تا آن موقع بخش آپدیت می‌گوید مخزن تنظیم نشده.
+1. نام کاربری و مخزن GitHub در `package.json` تنظیم شده (`repository.url`، `homepage`/`bugs` و `build.publish[0]`). اگر مخزن را جابه‌جا یا تغییر نام دادید، هر چهار جا را عوض کنید.
 2. مخزن را **Public** بسازید و کد را push کنید.
 3. هر نسخه‌ی جدید: `version` را در `package.json` بالا ببرید، سپس
    ```bash

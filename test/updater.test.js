@@ -13,11 +13,12 @@ test('parseRepo understands the usual GitHub URL shapes', () => {
   assert.equal(parseRepo({ repository: 'https://gitlab.com/a/b' }).configured, false);
 });
 
-test('the shipped package.json still has the placeholder until the owner fills it in (and the app knows)', () => {
+test('package.json: repository and the publish target point to the same GitHub repo (no placeholder left)', () => {
   const r = parseRepo(pkg);
-  assert.equal(r.owner, PLACEHOLDER);
-  assert.equal(r.configured, false);
-  assert.equal(pkg.build.publish[0].owner, PLACEHOLDER);
+  assert.notEqual(r.owner, PLACEHOLDER);
+  assert.equal(r.configured, true);
+  assert.equal(pkg.build.publish[0].owner, r.owner);
+  assert.equal(pkg.build.publish[0].repo, r.repo);
 });
 
 test('cmpVersion', () => {

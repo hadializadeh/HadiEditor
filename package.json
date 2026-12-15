@@ -8,10 +8,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/HadiEditor.git"
+    "url": "https://github.com/hadializadeh/HadiEditor.git"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/HadiEditor#readme",
-  "bugs": { "url": "https://github.com/YOUR_GITHUB_USERNAME/HadiEditor/issues" },
+  "homepage": "https://github.com/hadializadeh/HadiEditor#readme",
+  "bugs": { "url": "https://github.com/hadializadeh/HadiEditor/issues" },
   "scripts": {
     "start": "electron .",
     "test": "node --test \"test/*.test.js\"",
@@ -46,7 +46,7 @@
       "deleteAppDataOnUninstall": false
     },
     "publish": [
-      { "provider": "github", "owner": "YOUR_GITHUB_USERNAME", "repo": "HadiEditor", "releaseType": "release" }
+      { "provider": "github", "owner": "hadializadeh", "repo": "HadiEditor", "releaseType": "release" }
     ]
   }
 }
