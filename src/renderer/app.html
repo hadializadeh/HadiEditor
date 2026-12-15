@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HadiEditor</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg" sizes="any">
+<script>try{var t=localStorage.getItem('he-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/settings.css">
+</head>
+<body class="ed">
+
+<header class="top">
+  <a class="brand" href="/"><img src="/static/logo.svg" width="28" height="28" alt=""><span>HadiEditor</span></a>
+  <button class="appver" id="app-ver" dir="ltr" title="نسخه‌ی برنامه · نسخه‌ها و به‌روزرسانی"></button>
+  <div class="crumb" id="crumb">صفحه‌ای باز نیست</div>
+  <span class="status" id="status" hidden></span>
+  <span class="spacer"></span>
+  <span class="ver" id="ver" dir="ltr" title=""></span>
+  <button class="btn" id="btn-phone" title="آدرس سایت برای گوشی و سایر دستگاه‌ها">📱 گوشی / شبکه</button>
+  <button class="btn" id="btn-preview" title="باز کردن سایت در پیش‌نمایش واقعی">پیش‌نمایش</button>
+  <button class="btn" id="btn-export" title="ساخت پوشه و زیپ آماده‌ی خروجی">خروجی HTML</button>
+  <button class="btn btn-primary" id="btn-save" title="Ctrl+S" disabled>ذخیره</button>
+  <button class="btn icon" id="btn-settings" title="تنظیمات (Ctrl+,)">⚙</button>
+  <button class="btn icon" id="btn-theme" title="تم روشن / تیره">◐</button>
+</header>
+
+<div class="work">
+  <aside class="tree">
+    <div class="tree-head">
+      <input type="search" id="filter" placeholder="جستجو در متن همه‌ی صفحه‌ها…  (Ctrl+Shift+F)" aria-label="جستجو در متن همه‌ی صفحه‌ها" title="جستجو در عنوان و متن تمام صفحه‌ها · Esc برای پاک کردن">
+      <button class="btn icon" id="btn-refresh" title="تازه‌سازی درخت (فایل‌ها و پوشه‌های جدید)">⟳</button>
+      <button class="btn icon" id="btn-new" title="صفحه‌ی جدید">＋</button>
+    </div>
+    <nav id="tree" aria-label="صفحه‌ها"></nav>
+  </aside>
+
+  <section class="center">
+    <div class="toolbar" id="toolbar">
+      <div class="grp" data-title="ویرایش">
+        <button data-cmd="undo" title="بازگشت (Ctrl+Z)">↶</button>
+        <button data-cmd="redo" title="جلوتر (Ctrl+Y)">↷</button>
+      </div>
+      <div class="grp" data-title="عنوان">
+        <span class="lbl">＋ عنوان:</span>
+        <button data-cmd="h2" title="درج عنوان h2 (تیتر بخش بزرگ)">h2</button>
+        <button data-cmd="h3" title="درج عنوان h3">h3</button>
+        <button data-cmd="h4" title="درج عنوان h4 (عنوان مبحث - دارای شماره/لینک فهرست)">h4</button>
+        <button data-cmd="h5" title="درج عنوان h5 (زیرعنوان)">h5</button>
+        <button data-cmd="h6" title="درج عنوان h6 (زیرعنوان کوچک)">h6</button>
+        <select id="convert" title="تبدیل ردیف یا عنوانی که داخلش هستید (ردیف ↔ عنوان، یا تغییر نوع عنوان)">
+          <option value="">تبدیل به…</option><option value="li">ردیف (li + span)</option><option value="h2">h2</option><option value="h3">h3</option><option value="h4">h4</option><option value="h5">h5</option><option value="h6">h6</option>
+        </select>
+      </div>
+      <div class="grp" data-title="محل درج">
+        <select id="insert-mode" title="بلاک‌های جدید کجا درج شوند؟">
+          <option value="after">درج: بعد از بلاک فعلی</option><option value="before">درج: قبل از بلاک فعلی</option>
+        </select>
+      </div>
+      <div class="grp" data-title="درج">
+        <button data-cmd="card" title="کارت متن جدید بعد از بلاک فعلی">▤ کارت</button>
+        <button data-cmd="item" title="ردیف جدید (Enter)">• ردیف</button>
+        <button data-cmd="span" title="ساخت span برای ردیفی که ندارد (span باید همیشه داخل li باشد)">‹span›</button>
+        <button data-cmd="box" title="باکس توضیح (article) داخل کارت">▣ باکس</button>
+        <button data-cmd="pre" title="متن چندخطی (pre) داخل کارت">¶ متن‌چندخطی</button>
+        <button data-cmd="img" title="درج تصویر (یا Ctrl+V)">🖼 تصویر</button>
+        <button data-cmd="link" title="لینک به صفحه، بخش یا آدرس بیرونی">🔗 لینک</button>
+        <button data-cmd="nav" title="ساخت / به‌روزرسانی فهرست مطالب (nav) از h4ها">☰ فهرست</button>
+      </div>
+      <div class="grp" data-title="بلاک">
+        <button data-cmd="up" title="انتقال به بالا (Alt+↑)">↑</button>
+        <button data-cmd="down" title="انتقال به پایین (Alt+↓)">↓</button>
+        <button data-cmd="del" title="حذف ردیف یا بلاک فعلی">🗑 حذف</button>
+      </div>
+      <div class="grp" data-title="نمایش">
+        <button data-w="100%" class="on" title="عرض کامل">🖥</button>
+        <button data-w="430px" title="عرض موبایل">📱</button>
+        <select id="canvas-theme" title="تم نمایش هادیستا">
+          <option value="light">معمولی</option><option value="dark">دارک</option><option value="night">نایت</option><option value="reading">مطالعه</option>
+        </select>
+      </div>
+      <div class="grp" data-title="ابزار">
+        <button data-cmd="fixspans" title="اضافه کردن span به همه‌ی ردیف‌های این صفحه که ندارند">⚙ span همه‌ی ردیف‌ها</button>
+        <button id="btn-source" title="ویرایش مستقیم HTML همین صفحه">HTML</button>
+        <button id="btn-export-page" title="خروجی همین صفحه (یک فایل)">⬇ خروجی صفحه</button>
+        <button id="btn-history" title="نسخه‌های قبلی این صفحه">🕘 تاریخچه</button>
+        <button id="btn-delete" title="حذف این صفحه (قابل بازیابی از پوشه‌ی پشتیبان)">حذف صفحه</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="welcome" id="welcome">
+        <img src="/static/logo.svg" width="56" height="56" alt="">
+        <h1>HadiEditor</h1>
+        <p>یک صفحه از فهرست سمت راست انتخاب کنید یا با «＋» صفحه‌ی جدید بسازید.</p>
+        <ul>
+          <li><kbd>Enter</kbd> ردیف جدید داخل کارت · <kbd>Shift+Enter</kbd> خط جدید در همان ردیف</li>
+          <li><kbd>Alt+↑/↓</kbd> جابه‌جایی ردیف یا بلاک · <kbd>Ctrl+S</kbd> ذخیره</li>
+          <li>متن چندخطی که Paste کنید، خودکار به چند ردیف تبدیل می‌شود.</li>
+        </ul>
+      </div>
+      <div class="welcome" id="no-site" hidden>
+        <img src="/static/logo.svg" width="56" height="56" alt="">
+        <h1>پوشه‌ی سایت را انتخاب کنید</h1>
+        <p id="no-site-msg">HadiEditor باید بداند فایل‌های HTML سایت هادیستا کجاست (مثلاً پوشه‌ای داخل Google Drive که <code>index.html</code> مستقیم داخلش است).</p>
+        <p><button class="btn btn-primary" id="btn-pick-site">انتخاب پوشه‌ی سایت…</button> <button class="btn" id="btn-open-settings">تنظیمات</button></p>
+      </div>
+      <iframe id="frame" title="ویرایشگر صفحه" hidden></iframe>
+      <textarea id="src" spellcheck="false" hidden></textarea>
+    </div>
+  </section>
+
+  <aside class="outline">
+    <div class="out-title">ساختار صفحه</div>
+    <nav id="outline"></nav>
+    <div class="ctx" id="ctx"></div>
+  </aside>
+</div>
+
+<input type="file" id="pick-img" accept="image/*" hidden>
+<div id="toast" role="status"></div>
+
+<!-- new page -->
+<dialog id="dlg-new">
+  <form method="dialog" id="form-new">
+    <h2>صفحه‌ی جدید</h2>
+    <label>عنوان صفحه (فارسی)<input name="title" required maxlength="120"></label>
+    <label>نام فایل (انگلیسی، بدون .html)<input name="name" required pattern="[A-Za-z0-9_\-]+" dir="ltr" placeholder="مثلاً: sleep"></label>
+    <label>پوشه<select name="folder" id="new-folder"></select></label>
+    <label>افزودن لینک به فهرست<select name="linkTo" id="new-linkto"></select></label>
+    <label>در گروه<select name="group" id="new-group"></select></label>
+    <p class="err" id="new-err" hidden></p>
+    <div class="dlg-actions"><button class="btn btn-primary" value="ok">ساخت صفحه</button><button class="btn" value="cancel" formnovalidate>انصراف</button></div>
+  </form>
+</dialog>
+
+<!-- link -->
+<dialog id="dlg-link">
+  <form method="dialog" id="form-link">
+    <h2>لینک</h2>
+    <label>متن لینک<input name="text" maxlength="200"></label>
+    <div class="radios">
+      <label><input type="radio" name="kind" value="page" checked> صفحه‌ی دیگر</label>
+      <label><input type="radio" name="kind" value="section"> بخشی از همین صفحه</label>
+      <label><input type="radio" name="kind" value="url"> آدرس بیرونی</label>
+    </div>
+    <label data-kind="page">صفحه<select name="page" id="link-page"></select></label>
+    <label data-kind="section" hidden>بخش<select name="section" id="link-section"></select></label>
+    <label data-kind="url" hidden>آدرس<input name="url" dir="ltr" placeholder="https://"></label>
+    <div class="dlg-actions"><button class="btn btn-primary" value="ok">اعمال</button><button class="btn" value="remove" formnovalidate id="link-remove" hidden>برداشتن لینک</button><button class="btn" value="cancel" formnovalidate>انصراف</button></div>
+  </form>
+</dialog>
+
+<!-- history -->
+<dialog id="dlg-history">
+  <h2>نسخه‌های قبلی این صفحه</h2>
+  <div id="history-list"></div>
+  <div class="dlg-actions"><button class="btn" id="history-close">بستن</button></div>
+</dialog>
+
+<!-- site address for phone -->
+<dialog id="dlg-phone">
+  <h2>سایت هادیستا برای گوشی و سایر دستگاه‌ها</h2>
+  <div id="phone-body"></div>
+  <div class="dlg-actions"><button class="btn" id="phone-close">بستن</button></div>
+</dialog>
+
+<!-- single page export -->
+<dialog id="dlg-pexport">
+  <h2>خروجی همین صفحه</h2>
+  <div id="pexport-body"></div>
+  <div class="dlg-actions"><button class="btn" id="pexport-close">بستن</button></div>
+</dialog>
+
+<!-- export -->
+<dialog id="dlg-export">
+  <h2>خروجی HTML آماده است</h2>
+  <div id="export-body"></div>
+  <div class="dlg-actions"><button class="btn" id="export-close">بستن</button></div>
+</dialog>
+
+<script src="/static/app.js"></script>
+<script src="/static/settings.js"></script>
+</body>
+</html>

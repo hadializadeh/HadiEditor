@@ -1,0 +1,10 @@
+/* Extra rules that only apply inside the editing canvas (the Hadista stylesheet is loaded before this one). */
+html { scroll-behavior:auto; }
+body { padding-top:14px !important; padding-bottom:160px !important; }
+#divMain { outline:none; min-height:72vh; caret-color:#d96b4c; }
+#divMain img { cursor:pointer; }
+#divMain a { cursor:text; }
+#divMain ::selection { background:rgba(217,107,76,.35); }
+#divMain h1:empty, #divMain h2:empty, #divMain h3:empty, #divMain h4:empty, #divMain h5:empty, #divMain h6:empty { display:block; min-height:1.6em; outline:1px dashed rgba(217,107,76,.7); }
+#divMain h1:empty::after, #divMain h2:empty::after, #divMain h3:empty::after, #divMain h4:empty::after, #divMain h5:empty::after, #divMain h6:empty::after { content:'عنوان خالی (Backspace = حذف)'; font-size:.75em; font-weight:400; opacity:.5; }
+#he-cur { position:absolute; display:none; pointer-events:none; z-index:50; border:1.5px dashed #d96b4c; border-radius:8px; background:rgba(217,107,76,.06); }

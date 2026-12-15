@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# Your own content must never be published with the app:
+# (the app keeps settings/backups/output OUTSIDE this repo, but just in case someone puts a copy here)
+/site/
+/Hadista/
+/backups/
+/output/
+/data/
+settings.json
+state.json
